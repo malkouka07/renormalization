@@ -1,5 +1,7 @@
 # AI assistance log
 
+- Matched the homework 1 report's centered title and author block, changing the title to Homework 2, then rebuilt and visually checked the report.
+
 - Final documentation: used the first-person Notes / AI Usage Statement format from the homework 1 report, added matching disclosures to the homework 2 report and notebook, and linked the source, notebook, figures, fitted results, and final PDF to the GitHub repository. Discussed possible reasons for differences from literature, including finite-size corrections, peak estimation, sampling correlations, and unverified thermalization at each parameter pair. Prepared the final files for the user-requested commit and push.
 
 Working notes for the AI usage statement to be written with the report.
