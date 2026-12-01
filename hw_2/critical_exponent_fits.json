@@ -1,0 +1,64 @@
+{
+  "method": "unweighted nonlinear least squares; formal one-sigma covariance errors",
+  "error_scope": "No full Monte Carlo uncertainty analysis; gamma includes nu error assuming independent fits.",
+  "beta_c": 0.44068679350977147,
+  "beta_max_fit": {
+    "A": 0.42844760812455,
+    "nu": 0.9869366031276988,
+    "A_error": 0.01849954878018935,
+    "nu_error": 0.011119580940023521,
+    "covariance": [
+      [
+        0.0003422333050706053,
+        -0.00020464643379741358
+      ],
+      [
+        -0.00020464643379741358,
+        0.00012364508028173438
+      ]
+    ]
+  },
+  "susceptibility_max_fit": {
+    "B": 0.11178362984689674,
+    "gamma": 1.726432204900531,
+    "nu_fixed": 0.9869366031276988,
+    "gamma_over_nu": 1.7492837933351526,
+    "B_error": 0.0031174797562580443,
+    "gamma_error": 0.0203071475580022,
+    "gamma_error_conditional_on_nu": 0.005833272166004286,
+    "nu_error": 0.011119580940023521,
+    "covariance_fixed_nu": [
+      [
+        9.718680030678714e-06,
+        -1.8160583246360655e-05
+      ],
+      [
+        -1.8160583246360655e-05,
+        3.4027064162680334e-05
+      ]
+    ]
+  },
+  "input_data": {
+    "L": [
+      32.0,
+      48.0,
+      64.0,
+      96.0,
+      128.0
+    ],
+    "beta_max": [
+      0.427863,
+      0.43225,
+      0.434433,
+      0.436404,
+      0.437517
+    ],
+    "chi_max": [
+      48.28841,
+      97.65234,
+      162.2643,
+      326.74397,
+      543.09883
+    ]
+  }
+}

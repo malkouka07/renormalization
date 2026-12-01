@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\section{Cluster algorithm}
+
+As in the last homework, the Hamiltonian is
+\begin{equation}
+    H(\mathcal{C})=-J\sum_{\langle i,j\rangle}s_i s_j,
+\end{equation}
+and the probability of a configuration $\mathcal{C}$ is
+\begin{equation}
+    P(\mathcal{C})
+    =\frac{1}{Z}\exp\!\left[-\frac{H(\mathcal{C})}{k_B T}\right]
+    =\frac{1}{Z}\exp\!\left[\beta\sum_{\langle i,j\rangle}s_i s_j\right],
+    \qquad \beta=\frac{J}{k_B T}.
+\end{equation}
+
+To sample the statistical quantities, the Wolff step is used.
+It chooses a random site and adds it to the cluster.
+Its nearest neighbors are visited: in the two-dimensional model, there are four.
+If their spins align with the spin of the chosen site, they are added to the
+cluster with probability
+\begin{equation}
+    p_{\mathrm{app}}=1-e^{-2\beta}.
+\end{equation}
+Spins pointing in the opposite direction, or sites already in the cluster,
+are skipped.
+The neighbors are visited until there are no new sites left to visit, and then
+all spins in the cluster are flipped.
+This sampling reproduces the correct Boltzmann weights for the model.
+
+\subsection{Testing the simulation}
+
+To check this, the $\beta=0.5$ case is simulated with $L=15$.
+The same treatment as in the last homework is applied to determine when the
+system reaches equilibrium, as shown in Figure~\ref{fig:wolff-equilibration}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task1_hot_cold_relaxation.pdf}
+    \caption{Wolff-step sampling of the 2D Ising model with $L=15$ at $\beta=0.5$.}
+    \label{fig:wolff-equilibration}
+\end{figure}
+
+The resulting absolute magnetization is
+\begin{equation}
+    m(0.5)\equiv\langle |m|\rangle_{\beta=0.5}
+    =0.911218\pm0.000030.
+\end{equation}
+which is pretty close to the value given in the homework one description, $m(0.5)=0.911319...$.
+
+\clearpage
+\subsection{Estimating the cutoff for bigger system sizes}
+
+Since we will be working with bigger system sizes and different $\beta$ values,
+the cutoff values will differ.
+To be precise, I should have used the approach of running simulations from cold
+and hot starts and comparing their convergence.
+However, since I am running the simulations on my laptop and he complains that
+he is tired, I used the following estimate, which ChatGPT helped me come up
+with, to save computational resources:
+\[
+    \boxed{N_L\approx N_{15}\left(\frac{L}{15}\right)^2.}
+\]
+This assumes that the same number of sweeps is sufficient for thermalization
+and that the average cluster size does not depend on the system size.
+The latter assumption is physically justified far from the critical point in
+the disordered phase.
+Here, we approach the critical point, and the reference cutoff was obtained at
+$\beta=0.5$ in the ordered phase, so I will use this estimate as a computational
+shortcut anyway.
+
+\clearpage
+\section{Maximum susceptibility in the disordered phase}
+\subsection{Validating the disordered phase for the system size}
+
+For an infinite lattice with $J=1$ and $k_B=1$, the theoretical critical
+temperature is~\cite{wiki-square-ising}
+\begin{equation}
+    T_c=\frac{2}{\ln(1+\sqrt{2})}\approx 2.269185314.
+\end{equation}
+Finite lattices do not have a sharp transition at the critical temperature;
+instead, their behavior changes smoothly.
+
+After discarding the equilibration cutoff calculated in the previous section,
+the signed magnetization is very close to zero, as shown in
+Figure~\ref{fig:disordered-phase-validation}.
+
+% The choice-of-temperature sentence and the inference of disorder from the
+% near-zero signed mean remain pending.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task2_disordered_magnetization.png}
+    \caption{Signed magnetization of the 2D Ising model with $L=32$ at $T=3$,
+    after the cutoff, with its sample average.}
+    \label{fig:disordered-phase-validation}
+\end{figure}
+
+\clearpage
+\subsection{Maximum peak of susceptibility}
+
+The previous subsection did not make much sense in this context; I left it in
+to present what I thought.
+If I had used the assumed value $T_c=3$, then $\beta=1/3\approx0.3333$, and
+the susceptibility would still be rising.
+I therefore had to sample over the larger interval $0\leq\beta\leq0.445$,
+closer to the critical inverse temperature of the infinite lattice.
+
+The maximum occurred at $\beta_{\max}(32)\approx0.42786$, still below the
+infinite-lattice critical inverse temperature
+$\beta_c=1/T_c\approx0.440687$~\cite{wiki-square-ising}, so here the critical temperature will correspond to the
+value at which the susceptibility is maximized, which is a good approximation for the critical temperature of the finite lattice.
+To calculate the susceptibility, the definition used is
+\begin{equation*}
+    \chi=L^2\left(\langle m^2\rangle-\langle |m|\rangle^2\right).
+\end{equation*}
+The maximum susceptibility value, shown in
+Figure~\ref{fig:susceptibility-peak}, is
+\begin{equation}
+    \chi_{\max}(32)\approx48.29.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task2_susceptibility_peak.png}
+    \caption{Susceptibility of the 2D Ising model with $L=32$, with a local
+    quadratic fit around the maximum.}
+    \label{fig:susceptibility-peak}
+\end{figure}
+
+So as the temperature increases the the variance of the magnetization increases, up to the critical point where
+it becomes maximal, at which it then decreases again as the system becomes disordered and the magnetization fluctuates around zero.
+
+\clearpage
+\section{Maximum susceptibility as a function of system size}
+
+The investigated system sizes are $L=32,48,64,96,128$.
+For each of them, I fitted the susceptibility peaks, as shown in
+Figure~\ref{fig:peaks-by-size}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task3_susceptibility_peaks.pdf}
+    \caption{Susceptibility peaks and their local quadratic fits for the
+    investigated system sizes.}
+    \label{fig:peaks-by-size}
+\end{figure}
+
+The maximum susceptibility increases with system size, while
+$\beta_{\max}(L)$ approaches the infinite-lattice value $\beta_c$, as shown in
+Figure~\ref{fig:peak-size-dependence}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task3_size_dependence.pdf}
+    \caption{Maximum susceptibility and the inverse temperature at its
+    maximum as functions of $L$, with their fits. The fit of
+    $\beta_{\max}(L)$ will be described in
+    Section~\ref{sec:bmax-critical-exponent}, and the fit of
+    $\chi_{\max}(L)$ in Section~\ref{sec:susmax-critical-exponent}.}
+    \label{fig:peak-size-dependence}
+\end{figure}
+
+\clearpage
+For $L=128$, the distribution of $|m|$ as we drive the system through its
+effective critical point is shown in Figure~\ref{fig:abs-m-distributions}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task3_abs_m_distributions.png}
+    \caption{Distributions of $|m|$ for $L=128$ below, near, and above the
+    susceptibility maximum at $\beta_{\max}\approx0.437517$.}
+    \label{fig:abs-m-distributions}
+\end{figure}
+
+The absolute magnetization decreases as I increase the temperature, and the
+distribution shifts toward zero.
+For me, this was hard to judge from Figure~\ref{fig:abs-m-distributions}.
+From the peak positions and variances shown in
+Figure~\ref{fig:abs-m-peaks-variance}, it can be seen that the variance of the
+absolute magnetization is greatest at $\beta_{\max}$ and decreases in both
+directions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/task3_abs_m_peak_variance.png}
+    \caption{Histogram peak positions and variances of $|m|$ for $L=128$.
+    Peak positions are the centers of the most populated histogram bins.
+    The dashed lines mark $\beta_{\max}$.}
+    \label{fig:abs-m-peaks-variance}
+\end{figure}
+
+\clearpage
+\section{\texorpdfstring{$\beta_{\max}$}{Beta max} critical exponent}
+\label{sec:bmax-critical-exponent}
+
+I fitted the susceptibility-peak locations as a function of $L$ with
+\begin{equation}
+    \beta_{\max}(L)=\beta_c-A L^{-1/\nu},
+    \qquad \beta_c=\frac{1}{2}\ln(1+\sqrt{2}).
+\end{equation}
+Keeping $\beta_c$ fixed, the fitted parameters are
+\[
+    A=0.428\pm0.018,\qquad \nu=0.987\pm0.011.
+\]
+The quoted uncertainties are one-standard-deviation errors from the
+unweighted fit covariance.
+The value for $\nu$ from the literature is $\nu=1$~\cite{tong-sft}.
+
+\section{\texorpdfstring{$\chi_{\max}$}{sus max} critical exponent}
+\label{sec:susmax-critical-exponent}
+
+I fitted the maximum susceptibility as a function of $L$ with
+\begin{equation}
+    \chi_{\max}(L)=B L^{\gamma/\nu}.
+\end{equation}
+Here, $\nu$ is fixed to the central value obtained in the previous section.
+The fitted parameters are
+\[
+    B=0.1118\pm0.0031,\qquad \gamma=1.726\pm0.020.
+\]
+The uncertainty of $\nu$ is propagated into $\gamma$, and I treagted the two fits
+as independent.
+The value for $\gamma$ from the literature is
+\mbox{$\gamma=7/4=1.75$}~\cite{tong-sft}.
+Both values are pretty close to the literature values, just outside the errors. The discrepancy
+can comr from the fact that I used finite system sizes, and the critical exponents are defined in the thermodynamic limit,
+and I treated the two fits as independent, which is not strictly true, since the fit of $\beta_{\max}$ was used to fix $\nu$ in the fit of $\chi_{\max}$. Also
+the samplings are consecutive, so they are not independent either, leading to underestimated errors.
+
+\clearpage
+\section*{Notes}
+
+\subsection*{AI Usage Statement}
+
+I used OpenAI Codex, an AI coding agent, through the shared project workspace
+and our conversation to help explain the Wolff cluster algorithm and Boltzmann
+sampling, implement and debug the Python simulations, estimate equilibration
+cutoffs, calculate magnetization and susceptibility, fit the susceptibility
+peaks and critical exponents, estimate uncertainties, produce plots, find
+literature references, and discuss possible reasons for discrepancies.
+I also used it to correct the grammar and sentence structure of the text I
+provided and to format the text, equations, figures, and references in \LaTeX.
+I selected the questions and simulation cases and directed the analysis.
+The numerical results and figures were produced by running the simulation and
+analysis code locally.
+
+\subsection*{Sources and Code}
+
+The notebook, \LaTeX\ source, figures, fitted results, and compiled report are
+available in the GitHub repository~\cite{github-repository}.
+
+\begin{thebibliography}{9}
+\bibitem{wiki-square-ising}
+Wikipedia contributors, ``Square lattice Ising model,'' section
+``Critical temperature,''
+\url{https://en.wikipedia.org/wiki/Square_lattice_Ising_model}.
+Accessed 29 November 2026.
+\bibitem{tong-sft}
+David Tong, \textit{Statistical Field Theory}, University of Cambridge
+lecture notes, Chapter~3, Section~3.2.1, ``Critical Exponents Revisited,''
+\url{https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S3.html}.
+Accessed 1 December 2026.
+\bibitem{github-repository}
+Mihaly Marko Cserpak, \textit{Renormalization}, homework code and reports,
+\url{https://github.com/malkouka07/renormalization/tree/main/hw_2}.
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 # Renormalization and the 2D Ising model
 
-This repository contains a Jupyter notebook exploring the two-dimensional Ising model with single-spin Metropolis updates. The notebook studies equilibration, autocorrelation, blocking estimates of statistical uncertainty, simulation-length dependence, and finite-volume effects at inverse temperatures including $\beta=0.5$ and $\beta=0.45$.
+This repository contains notebooks and reports for the renormalization homework on the two-dimensional Ising model. Homework 1 uses single-spin Metropolis updates to study equilibration, autocorrelation, blocking estimates of statistical uncertainty, simulation-length dependence, and finite-volume effects at inverse temperatures including $\beta=0.5$ and $\beta=0.45$. Homework 2 uses Wolff cluster updates to study susceptibility peaks and estimate the critical exponents $\nu$ and $\gamma$ using finite-size scaling.
 
 ## AI-assisted development
 
@@ -21,6 +21,9 @@ Because local Metropolis simulations near the critical point can have long autoc
 
 ## Files
 
-- `hw_1.ipynb`: active analysis notebook.
-- `hw_1.pre-beta045-backup.ipynb`: recovery snapshot from before the $\beta=0.45$ section was added.
-- `hw_1.accidental-reverted-backup.ipynb`: older recovery snapshot retained for provenance; it contains an incomplete cell and is not intended for execution.
+- [Homework 1 notebook](hw_1/hw_1.ipynb) and [report](hw_1/main%20%2813%29.pdf).
+- [Homework 2 notebook](hw_2/hw_2.ipynb), including its AI usage statement.
+- [Homework 2 report](hw_2/build/main.pdf) and [LaTeX source](hw_2/main.tex), including the AI usage statement and references.
+- [Homework 2 figures](hw_2/figures/) and [fitted parameters with uncertainties](hw_2/critical_exponent_fits.json).
+
+Temporary simulation caches, Python environments, and intermediate build files are excluded from version control.
